@@ -2,6 +2,10 @@
 
 | Run | Heure | Durée | Lien du run |
 | --- | --- | --- | --- |
-| prévu | 11:36 | 40s | |
-| 1er run | | | |
-| 2e run | | | |
+| prévu | 11:30 | 40s | -|
+| 1er run | 11:36| 25s| https://github.com/clemence6565217/demo-cicd-clemence/actions/runs/49520292924 |
+| 2e run | 11:45| 19s| https://github.com/clemence6565217/demo-cicd-clemence/actions/runs/49520292924|
+
+- 1er run : `maven cache is not found`
+- 2e run : `Cache restored successfully`
+- Le second run est plus rapide car les dépendances Maven sont restaurées depuis le cache au lieu d'être retéléchargées
