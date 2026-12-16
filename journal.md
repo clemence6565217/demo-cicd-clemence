@@ -15,3 +15,7 @@
 
 > [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
 
+### Étape 10
+- Prédiction : le job passera au vert (avertissement par défaut) et aucun artifact ne sera produit.
+
+
