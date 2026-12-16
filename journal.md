@@ -9,3 +9,6 @@
 - 1er run : `maven cache is not found`
 - 2e run : `Cache restored successfully`
 - Le second run est plus rapide car les dépendances Maven sont restaurées depuis le cache au lieu d'être retéléchargées
+
+### Étape 7
+- Prédiction : seule la branche `build (25)` va compiler (JDK 21 ne sait pas cibler la release Java 25)
