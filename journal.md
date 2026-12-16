@@ -18,4 +18,6 @@
 ### Étape 10
 - Prédiction : le job passera au vert (avertissement par défaut) et aucun artifact ne sera produit.
 
+> Warning: No files were found with the provided path: dossier-inexistant/*.jar. No artifacts will be uploaded.
+
 
