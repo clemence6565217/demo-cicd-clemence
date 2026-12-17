@@ -19,6 +19,7 @@ jobs:
     permissions:
       contents: read
       checks: write
+      issues: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -33,10 +34,15 @@ jobs:
           name: demo-cicd-jar
           path: target/demo-cicd-*.jar
           if-no-files-found: error
-      - name: Publish test report
-        if: always()
-        uses: dorny/test-reporter@v1
+      - name: Open issue on main failure
+        if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25'
+        uses: actions/github-script@v7
         with:
-          name: Tests (JDK ${{ matrix.java }})
-          path: target/surefire-reports/*.xml
-          reporter: java-junit
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `CI failed on main (JDK ${{ matrix.java }}) - Run #${context.runNumber}`,
+              body: `Le workflow CI a échoué sur \`main\` : ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+            });
+
