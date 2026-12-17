@@ -31,17 +31,26 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     }
   }
 
+
+  private Version of(int nextMajor, int nextMinor, int nextPatch) {
+    return new Version(nextMajor, nextMinor, nextPatch);
+  }
+
   /** A fix: only the patch moves. */
   public Version nextPatch() {
-    return new Version(major, minor, patch + 1);
+    return of(major, minor, patch + 1);
   }
 
   /** A feature: the minor moves and the patch goes back to zero. */
   public Version nextMinor() {
-    return new Version(major, minor + 1, 0);
+    return of(major, minor + 1, 0);
   }
 
   // TODO (TP 08): nextMajor() — a breaking change resets minor AND patch.
+  public Version nextMajor() {
+    return of(major + 1, 0, 0);
+  }
+
 
   @Override
   public int compareTo(Version other) {
@@ -57,4 +66,9 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
   public String toString() {
     return major + "." + minor + "." + patch;
   }
+
+  public boolean sameRaw(String a, String b) {
+    return a == b;
+  }
+
 }

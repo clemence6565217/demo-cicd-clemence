@@ -20,4 +20,11 @@
 
 > Warning: No files were found with the provided path: dossier-inexistant/*.jar. No artifacts will be uploaded.
 
+## TP 08
+
+- Prédiction (étape 7) : le build va passer à >= 80 % d'instructions sur `Version` (ou échouer si une branche de `parse`/`compareTo` n'est pas couverte).
+
+>[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.77, but expected minimum is 0.80
+
+- Écart (étape 8) : La couverture d'instructions reste à 77 % au lieu de 80 % car `nextPatch()` est à 0 % et il reste des instructions/branches non couvertes dans le constructeur et `compareTo`.
 
