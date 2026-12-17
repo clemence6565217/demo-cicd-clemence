@@ -67,8 +67,4 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     return major + "." + minor + "." + patch;
   }
 
-  public boolean sameRaw(String a, String b) {
-    return a == b;
-  }
-
 }

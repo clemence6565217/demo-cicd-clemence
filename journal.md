@@ -28,3 +28,10 @@
 
 - Écart (étape 8) : La couverture d'instructions reste à 77 % au lieu de 80 % car `nextPatch()` est à 0 % et il reste des instructions/branches non couvertes dans le constructeur et `compareTo`.
 
+
+> [ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.sameRaw(String, String) [org.sebsy.cicd.Version] At Version.java:[line 71] ES_COMPARING_PARAMETER_STRING_WITH_EQ
+
+- Run en échec : https://github.com/clemence6565217/demo-cicd-clemence/actions/runs/50061120280/job/154331871131#step:4:112
+- Diagnostic (étape 12) : SpotBugs reproche de comparer deux paramètres `String` par référence avec `==` au lieu d'utiliser `.equals(...)`.
+
+
