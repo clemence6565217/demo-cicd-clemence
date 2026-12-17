@@ -12,8 +12,6 @@
   <description>Service de demonstration du module CI/CD : health, version, calcul SemVer.</description>
 
   <properties>
-    <!-- 21, not 25: TP 07 builds this project on a JDK 21/25 matrix, and a floor at 25 would fail
-         the 21 branch for nothing. The production image still runs on a 25 JRE. -->
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit.version>5.14.4</junit.version>
@@ -21,12 +19,10 @@
     <jar.version>3.5.1</jar.version>
     <shade.version>3.6.2</shade.version>
     <jacoco.version>0.8.15</jacoco.version>
-    <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
     <log4j.version>2.14.1</log4j.version>
   </properties>
 
   <dependencies>
-    <!-- Logging is the only runtime dependency; the HTTP layer is the JDK's own httpserver. -->
     <dependency>
       <groupId>org.apache.logging.log4j</groupId>
       <artifactId>log4j-core</artifactId>
@@ -54,8 +50,6 @@
         <version>${surefire.version}</version>
       </plugin>
 
-      <!-- The manifest carries the main class and the version: `java -jar` works, and the
-           deployed container can answer /version with the tag it was built from. -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
@@ -70,9 +64,6 @@
         </configuration>
       </plugin>
 
-      <!-- One self-contained jar, so `java -jar` and the Docker image of TP 09 need no classpath
-           juggling. The shaded artifact replaces the plain one; the original stays in target/ as
-           original-demo-cicd-*.jar. -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
@@ -103,8 +94,6 @@
         </executions>
       </plugin>
 
-      <!-- Coverage is measured from the start and gated later: `jacoco:check` and its
-           threshold are the student's job in TP 08. -->
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
@@ -118,6 +107,62 @@
             <id>report</id>
             <phase>verify</phase>
             <goals><goal>report</goal></goals>
+          </execution>
+          <execution>
+            <id>check</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
+            <configuration>
+              <rules>
+                <rule>
+                  <element>CLASS</element>
+                  <includes>
+                    <include>org.sebsy.cicd.Version</include>
+                  </includes>
+                  <limits>
+                    <limit>
+                      <counter>INSTRUCTION</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>0.80</minimum>
+                    </limit>
+                  </limits>
+                </rule>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <id>checkstyle</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
+            <configuration>
+              <configLocation>checkstyle.xml</configLocation>
+              <violationSeverity>warning</violationSeverity>
+              <failOnViolation>true</failOnViolation>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+        <version>4.10.4.1</version>
+        <executions>
+          <execution>
+            <id>spotbugs</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
+            <configuration>
+              <threshold>Low</threshold>
+            </configuration>
           </execution>
         </executions>
       </plugin>

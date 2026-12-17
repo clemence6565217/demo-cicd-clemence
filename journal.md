@@ -20,4 +20,18 @@
 
 > Warning: No files were found with the provided path: dossier-inexistant/*.jar. No artifacts will be uploaded.
 
+## TP 08
+
+- Prédiction (étape 7) : le build va passer à >= 80 % d'instructions sur `Version` (ou échouer si une branche de `parse`/`compareTo` n'est pas couverte).
+
+>[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.77, but expected minimum is 0.80
+
+- Écart (étape 8) : La couverture d'instructions reste à 77 % au lieu de 80 % car `nextPatch()` est à 0 % et il reste des instructions/branches non couvertes dans le constructeur et `compareTo`.
+
+
+> [ERROR] High: Comparison of String parameter using == or != in org.sebsy.cicd.Version.sameRaw(String, String) [org.sebsy.cicd.Version] At Version.java:[line 71] ES_COMPARING_PARAMETER_STRING_WITH_EQ
+
+- Run en échec : https://github.com/clemence6565217/demo-cicd-clemence/actions/runs/50061120280/job/154331871131#step:4:112
+- Diagnostic (étape 12) : SpotBugs reproche de comparer deux paramètres `String` par référence avec `==` au lieu d'utiliser `.equals(...)`.
+
 
