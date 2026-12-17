@@ -41,3 +41,10 @@ TP. Ne déployez jamais ce projet en l'état ailleurs qu'en salle.
 
 **Aucun `Dockerfile`, aucun workflow, aucun seuil de couverture, aucune analyse statique.** Ce sont
 les TP 07 à 13 qui les ajoutent. Le `// TODO (TP 08)` de `Version.java` ouvre le cycle TDD.
+
+## Pipeline CI/CD (TP 08)
+
+- **Workflow CI (`ci.yml`)** : matrice JDK 21/25, exécution de `mvn -B verify` (tests JUnit, couverture JaCoCo, Checkstyle et SpotBugs).
+- **Rapport de tests** : publication des résultats JUnit dans les checks GitHub via `dorny/test-reporter`.
+- **Suivi d'incident** : ouverture automatique d'une Issue en cas d'échec sur `main` (JDK 25).
+- **Release (`release.yml`)** : publication automatique d'une GitHub Release avec le JAR autonome sur push d'un tag `v*`.
